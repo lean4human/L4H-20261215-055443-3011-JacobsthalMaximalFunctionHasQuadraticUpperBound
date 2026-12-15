@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, let $g(n)$ be the least positive length such that every interval of that many consecutive integers contains an integer coprime to $n$. Write $\\nu(n)$ for the number of distinct prime divisors of $n$, and define\n$$C(r)+1=\\max_{\\substack{n\\ge 1\\\\\\nu(n)\\le r}}g(n).$$",
+      "id": "maximal-length",
+      "lean_fragment": "      ∃ m : ℕ,\n        (∀ n : ℕ, 0 < n → n.primeFactors.card ≤ r →\n          ∀ a : ℤ, ∃ i : ℕ, i < m ∧ (a + (i : ℤ)).natAbs.Coprime n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist an absolute constant $c_4>0$ such that $C(r)<c_4r^2$ for every positive integer $r$?",
+      "id": "historical-quadratic-inequality",
+      "lean_fragment": "  ∃ C : ℝ, 0 < C ∧\n    ∀ r : ℕ, 0 < r →\n      ∃ m : ℕ,\n        (∀ n : ℕ, 0 < n → n.primeFactors.card ≤ r →\n          ∀ a : ℤ, ∃ i : ℕ, i < m ∧ (a + (i : ℤ)).natAbs.Coprime n) ∧\n        (m : ℝ) ≤ C * (r : ℝ) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, does there exist an absolute constant $A>0$ such that for every $r\\ge 1$ there is a positive integer length $m\\le Ar^2$ with the following property?",
+      "id": "uniform-length-witness",
+      "lean_fragment": "  ∃ C : ℝ, 0 < C ∧\n    ∀ r : ℕ, 0 < r →\n      ∃ m : ℕ,\n        (∀ n : ℕ, 0 < n → n.primeFactors.card ≤ r →\n          ∀ a : ℤ, ∃ i : ℕ, i < m ∧ (a + (i : ℤ)).natAbs.Coprime n) ∧\n        (m : ℝ) ≤ C * (r : ℝ) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $n\\ge 1$ with $\\nu(n)\\le r$",
+      "id": "prime-budget",
+      "lean_fragment": "        (∀ n : ℕ, 0 < n → n.primeFactors.card ≤ r →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The interval is $\\{a,a+1,\\ldots,a+m-1\\}$ with any integer starting point $a$.",
+      "id": "integer-interval",
+      "lean_fragment": "∀ a : ℤ, ∃ i : ℕ, i < m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\gcd(|a+i|,n)=1$.",
+      "id": "coprime-witness",
+      "lean_fragment": "(a + (i : ℤ)).natAbs.Coprime n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2455bfce4804ac0a51485421ab663ac775080614",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the historical maximum as a uniform length for each positive prime-factor budget. This formulation exposes the dependence of the length on the budget and gives a direct correspondence with the fixed Lean theorem.",
+      "credit": "Ernst Jacobsthal proposed the bound. Paul Erdős recorded the question from a letter in 1962 and restated it in equation (30) on page 208 of his 1965 chapter. OpenAI’s 2026 preprint proves a stronger bound, and its accompanying fixed Lean declaration proves the quadratic bound.",
+      "motivation": "How long must an interval of consecutive integers be to guarantee a coprime element for any positive modulus with at most a given number of distinct prime divisors? Jacobsthal conjectured a quadratic bound in that number.",
+      "statement": "For a positive integer $n$, let $g(n)$ be the least positive length such that every interval of that many consecutive integers contains an integer coprime to $n$. Write $\\nu(n)$ for the number of distinct prime divisors of $n$, and define\n$$C(r)+1=\\max_{\\substack{n\\ge 1\\\\\\nu(n)\\le r}}g(n).$$\nDoes there exist an absolute constant $c_4>0$ such that $C(r)<c_4r^2$ for every positive integer $r$?\n\nEquivalently, does there exist an absolute constant $A>0$ such that for every $r\\ge 1$ there is a positive integer length $m\\le Ar^2$ with the following property? For every $n\\ge 1$ with $\\nu(n)\\le r$ and every starting point $a\\in\\mathbb{Z}$, there is an integer $i$ with $0\\le i<m$ and $\\gcd(|a+i|,n)=1$.",
+      "title": "Jacobsthal’s Quadratic Upper Bound Conjecture for the Maximal Jacobsthal Function (Erdős Problem 970)"
+    },
+    "zh": {
+      "contribution": "冻结命题把历史最大值写成每个正的素因子个数上限对应的统一长度。这个长度可随上限变化，对全部合格模数和任意整数起点有效，与固定 Lean 定理直接对应。",
+      "credit": "恩斯特·雅各布斯塔尔提出猜想。保罗·埃尔德什于 1962 年记录其来信中的问题，并在 1965 年印刷第 208 页式（30）重述。OpenAI 的 2026 年预印本证明了更强的上界，所附固定 Lean 声明证明了二次上界。",
+      "motivation": "给定互异素因子个数上限，连续整数区间至少需要多长，才能对每个符合条件的正模数都保证有互素元素？雅各布斯塔尔猜想，这个长度有统一的二次上界。",
+      "statement": "对正整数 $n$，令 $g(n)$ 为使任意同样长度的连续整数区间都含有一个与 $n$ 互素的整数的最小正长度。记 $\\nu(n)$ 为 $n$ 的互异素因子个数，并定义\n$$C(r)+1=\\max_{\\substack{n\\ge 1\\\\\\nu(n)\\le r}}g(n).$$\n是否存在绝对常数 $c_4>0$，使得对每个正整数 $r$ 都有 $C(r)<c_4r^2$？\n\n等价地，是否存在绝对常数 $A>0$，使得对每个 $r\\ge 1$，都有一个正整数长度 $m\\le Ar^2$ 具备以下性质？对每个满足 $\\nu(n)\\le r$ 的 $n\\ge 1$ 和任意整数起点 $a\\in\\mathbb{Z}$，存在整数 $i$ 使 $0\\le i<m$ 且 $\\gcd(|a+i|,n)=1$。",
+      "title": "最大雅各布斯塔尔函数的二次上界猜想（埃尔德什第 970 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-055443-3011-JacobsthalMaximalFunctionHasQuadraticUpperBound",
+  "review_scope": {
+    "boundary_cases": "r=1 已涵盖，r=0 由正性条件排除。n=1 的素因子集合为空。任意负起点和跨零区间都允许，零元素只在 n=1 时与模数互素。",
+    "correspondence": {
+      "conclusion": "存在一个正实常数，使每个正 r 有统一的自然数长度 m≤Ar²，并可在任意合格区间找到互素元素。",
+      "correspondence": "令 H(r)=C(r)+1。好长度向上封闭，因此 H(r) 是最小统一长度。r≥1 时，历史不等式给出 H(r)<c₄r²+1≤(c₄+1)r²，可取 m=H(r)。反过来 H(r)≤m≤Ar² 给出 C(r)=H(r)−1<Ar²。",
+      "definitions": "g(n) 是固定正模数下满足条件的最小正长度。ν(n) 是互异素因子数。Lean 用 primeFactors.card 与等价的统一长度见证表达这两个定义的作用。",
+      "hypotheses": "r 和 n 为正整数，互异素因子数至多 r，a 是任意整数。自然数偏移 i 满足 i<m。",
+      "reviewer": "site-review-_-nf0NW89wbSS_Yxy1TKE1UmryTm0d2P96vCsSmj0Vs",
+      "scope": "本站目标是 1965 年式（30）的二次上界。书面预印本与固定 Lean 声明均给出肯定解答。Erdős 970 索引另列精确增长阶问题。",
+      "source_statement": "Erdős 的 1965 年章节印刷第 208 页（PDF 第 14 页）把式（30）C(r)<c₄r² 归给 Jacobsthal。同页定义 C(r)+1 为至多 r 个互异素因子时 g(n) 的最大值。"
+    },
+    "dependencies": "冻结 Lean 目标使用 Mathlib 的 primeFactors、Finset.card、Int.natAbs、Nat.Coprime 和数域转换。外部解答经固定版本的正文与定理源码对照。",
+    "domains": "r、n、m、i 使用自然数，r 与 n 明示大于零。a 使用整数，常数与二次不等式在实数域内。",
+    "nonvacuity": "n=1、a=0 强制存在 i<m，从而长度 m 必须为正。n=2、a=0 说明长度 1 不能统一满足条件。",
+    "preparer": "site-publication-2455bfce4804ac0a51485421ab663ac775080614",
+    "reviewer": "site-review-_-nf0NW89wbSS_Yxy1TKE1UmryTm0d2P96vCsSmj0Vs",
+    "source_sha256": "c0237edf7d177b3aa9655e8fab0e152ba4c161a67be4d9fa70105dc849f3edf5",
+    "target_digest": "1f575fea726044a09064f978519437939e2d58cd9e2e8caf86afe65e694c0b99"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ernst Jacobsthal"
+    ],
+    "locator": "Paul Erdős, Lectures on Modern Mathematics III (1965), printed p. 208, definition immediately before eq. (29) and conjecture in eq. (30).",
+    "path": "README.md",
+    "prior_credit": "Ernst Jacobsthal posed the quadratic bound. Paul Erdős reported the question in 1962 and again in the cited 1965 chapter. OpenAI’s September 25, 2026 preprint gives the complete written proof via a stronger bound, and its accompanying Lean development directly proves the quadratic statement.",
+    "revision": "2455bfce4804ac0a51485421ab663ac775080614",
+    "sha256": "c0237edf7d177b3aa9655e8fab0e152ba4c161a67be4d9fa70105dc849f3edf5"
+  },
+  "source_digest": "c0237edf7d177b3aa9655e8fab0e152ba4c161a67be4d9fa70105dc849f3edf5",
+  "sources": {
+    "README.md": {
+      "sha256": "c0237edf7d177b3aa9655e8fab0e152ba4c161a67be4d9fa70105dc849f3edf5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ C : ℝ, 0 < C ∧\n    ∀ r : ℕ, 0 < r →\n      ∃ m : ℕ,\n        (∀ n : ℕ, 0 < n → n.primeFactors.card ≤ r →\n          ∀ a : ℤ, ∃ i : ℕ, i < m ∧ (a + (i : ℤ)).natAbs.Coprime n) ∧\n        (m : ℝ) ≤ C * (r : ℝ) ^ 2\n",
+    "state": "preparing",
+    "target_digest": "1f575fea726044a09064f978519437939e2d58cd9e2e8caf86afe65e694c0b99"
+  },
+  "target_id": "proposition"
+}

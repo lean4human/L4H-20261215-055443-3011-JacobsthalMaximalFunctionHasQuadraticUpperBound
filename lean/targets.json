@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "1f575fea726044a09064f978519437939e2d58cd9e2e8caf86afe65e694c0b99",
-      "source": {
-        "revision": "2455bfce4804ac0a51485421ab663ac775080614",
-        "path": "README.md",
-        "sha256": "c0237edf7d177b3aa9655e8fab0e152ba4c161a67be4d9fa70105dc849f3edf5",
-        "authors": [
-          "Ernst Jacobsthal"
-        ],
-        "locator": "Paul Erdős, Lectures on Modern Mathematics III (1965), printed p. 208, definition immediately before eq. (29) and conjecture in eq. (30).",
-        "prior_credit": "Ernst Jacobsthal posed the quadratic bound. Paul Erdős reported the question in 1962 and again in the cited 1965 chapter. OpenAI’s September 25, 2026 preprint gives the complete written proof via a stronger bound, and its accompanying Lean development directly proves the quadratic statement."
-      },
       "reading": {
         "en": {
           "statement": "For a positive integer $n$, let $g(n)$ be the least positive length such that every interval of that many consecutive integers contains an integer coprime to $n$. Write $\\nu(n)$ for the number of distinct prime divisors of $n$, and define\n$$C(r)+1=\\max_{\\substack{n\\ge 1\\\\\\nu(n)\\le r}}g(n).$$\nDoes there exist an absolute constant $c_4>0$ such that $C(r)<c_4r^2$ for every positive integer $r$?\n\nEquivalently, does there exist an absolute constant $A>0$ such that for every $r\\ge 1$ there is a positive integer length $m\\le Ar^2$ with the following property? For every $n\\ge 1$ with $\\nu(n)\\le r$ and every starting point $a\\in\\mathbb{Z}$, there is an integer $i$ with $0\\le i<m$ and $\\gcd(|a+i|,n)=1$.",
@@ -35,7 +23,43 @@
           "title": "最大雅各布斯塔尔函数的二次上界猜想（埃尔德什第 970 题）",
           "value": "形式化明确了二次上界的一致性。一个绝对常数为每个正的素因子个数上限给出区间长度，该长度适用于任意素因子集合及任意整数起点。这为核验原猜想与现代筛法的证明是否覆盖同一范围提供了精确目标。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "r=1 已涵盖，r=0 由正性条件排除。n=1 的素因子集合为空。任意负起点和跨零区间都允许，零元素只在 n=1 时与模数互素。",
+        "correspondence": {
+          "conclusion": "存在一个正实常数，使每个正 r 有统一的自然数长度 m≤Ar²，并可在任意合格区间找到互素元素。",
+          "correspondence": "令 H(r)=C(r)+1。好长度向上封闭，因此 H(r) 是最小统一长度。r≥1 时，历史不等式给出 H(r)<c₄r²+1≤(c₄+1)r²，可取 m=H(r)。反过来 H(r)≤m≤Ar² 给出 C(r)=H(r)−1<Ar²。",
+          "definitions": "g(n) 是固定正模数下满足条件的最小正长度。ν(n) 是互异素因子数。Lean 用 primeFactors.card 与等价的统一长度见证表达这两个定义的作用。",
+          "hypotheses": "r 和 n 为正整数，互异素因子数至多 r，a 是任意整数。自然数偏移 i 满足 i<m。",
+          "reviewer": "site-review-_-nf0NW89wbSS_Yxy1TKE1UmryTm0d2P96vCsSmj0Vs",
+          "scope": "本站目标是 1965 年式（30）的二次上界。书面预印本与固定 Lean 声明均给出肯定解答。Erdős 970 索引另列精确增长阶问题。",
+          "source_statement": "Erdős 的 1965 年章节印刷第 208 页（PDF 第 14 页）把式（30）C(r)<c₄r² 归给 Jacobsthal。同页定义 C(r)+1 为至多 r 个互异素因子时 g(n) 的最大值。"
+        },
+        "dependencies": "冻结 Lean 目标使用 Mathlib 的 primeFactors、Finset.card、Int.natAbs、Nat.Coprime 和数域转换。外部解答经固定版本的正文与定理源码对照。",
+        "domains": "r、n、m、i 使用自然数，r 与 n 明示大于零。a 使用整数，常数与二次不等式在实数域内。",
+        "evidence": {
+          "audit_sha256": "3fa58cdde5b557ba99de89e895cd04819fa4371439cffd3c7fbbf904b2a4daee",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d0a653d887767e6746ad3c8dad2a0014b9e1e05d3e777696887058b49a0c48b0"
+        },
+        "nonvacuity": "n=1、a=0 强制存在 i<m，从而长度 m 必须为正。n=2、a=0 说明长度 1 不能统一满足条件。",
+        "preparer": "site-publication-2455bfce4804ac0a51485421ab663ac775080614",
+        "reviewer": "site-review-_-nf0NW89wbSS_Yxy1TKE1UmryTm0d2P96vCsSmj0Vs",
+        "source_sha256": "c0237edf7d177b3aa9655e8fab0e152ba4c161a67be4d9fa70105dc849f3edf5",
+        "target_digest": "1f575fea726044a09064f978519437939e2d58cd9e2e8caf86afe65e694c0b99"
+      },
+      "source": {
+        "authors": [
+          "Ernst Jacobsthal"
+        ],
+        "locator": "Paul Erdős, Lectures on Modern Mathematics III (1965), printed p. 208, definition immediately before eq. (29) and conjecture in eq. (30).",
+        "path": "README.md",
+        "prior_credit": "Ernst Jacobsthal posed the quadratic bound. Paul Erdős reported the question in 1962 and again in the cited 1965 chapter. OpenAI’s September 25, 2026 preprint gives the complete written proof via a stronger bound, and its accompanying Lean development directly proves the quadratic statement.",
+        "revision": "2455bfce4804ac0a51485421ab663ac775080614",
+        "sha256": "c0237edf7d177b3aa9655e8fab0e152ba4c161a67be4d9fa70105dc849f3edf5"
+      },
+      "state": "ready",
+      "target_digest": "1f575fea726044a09064f978519437939e2d58cd9e2e8caf86afe65e694c0b99"
     }
   }
 }
