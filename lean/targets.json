@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "1f575fea726044a09064f978519437939e2d58cd9e2e8caf86afe65e694c0b99",
       "source": {
-        "revision": "6258fc59dc86a57af5a9354fdee17c53aac05263",
+        "revision": "2455bfce4804ac0a51485421ab663ac775080614",
         "path": "README.md",
-        "sha256": "b56d8a25b1a600ef2f18ae61ba7cf3227865e94359e2d2e6e18b636e2b2aff38",
+        "sha256": "c0237edf7d177b3aa9655e8fab0e152ba4c161a67be4d9fa70105dc849f3edf5",
         "authors": [
           "Ernst Jacobsthal"
         ],
