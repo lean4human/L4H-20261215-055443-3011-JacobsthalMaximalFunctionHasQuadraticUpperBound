@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-055443-3011-JacobsthalMaximalFunctionHasQuadraticUpperBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "1f575fea726044a09064f978519437939e2d58cd9e2e8caf86afe65e694c0b99",
+      "source": {
+        "revision": "6258fc59dc86a57af5a9354fdee17c53aac05263",
+        "path": "README.md",
+        "sha256": "b56d8a25b1a600ef2f18ae61ba7cf3227865e94359e2d2e6e18b636e2b2aff38",
+        "authors": [
+          "Ernst Jacobsthal"
+        ],
+        "locator": "Paul Erdős, Lectures on Modern Mathematics III (1965), printed p. 208, definition immediately before eq. (29) and conjecture in eq. (30).",
+        "prior_credit": "Ernst Jacobsthal posed the quadratic bound. Paul Erdős reported the question in 1962 and again in the cited 1965 chapter. OpenAI’s September 25, 2026 preprint gives the complete written proof via a stronger bound, and its accompanying Lean development directly proves the quadratic statement."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, let $g(n)$ be the least positive length such that every interval of that many consecutive integers contains an integer coprime to $n$. Write $\\nu(n)$ for the number of distinct prime divisors of $n$, and define\n$$C(r)+1=\\max_{\\substack{n\\ge 1\\\\\\nu(n)\\le r}}g(n).$$\nDoes there exist an absolute constant $c_4>0$ such that $C(r)<c_4r^2$ for every positive integer $r$?\n\nEquivalently, does there exist an absolute constant $A>0$ such that for every $r\\ge 1$ there is a positive integer length $m\\le Ar^2$ with the following property? For every $n\\ge 1$ with $\\nu(n)\\le r$ and every starting point $a\\in\\mathbb{Z}$, there is an integer $i$ with $0\\le i<m$ and $\\gcd(|a+i|,n)=1$.",
+          "title": "Jacobsthal’s Quadratic Upper Bound Conjecture for the Maximal Jacobsthal Function (Erdős Problem 970)",
+          "value": "This formalization makes the uniformity in Jacobsthal’s bound explicit. A single constant gives a length for every positive prime-factor budget, and that length works for arbitrary sets of divisor primes and every integer interval of the given length. It connects the historical conjecture to a machine-checkable sieve result."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，令 $g(n)$ 为使任意同样长度的连续整数区间都含有一个与 $n$ 互素的整数的最小正长度。记 $\\nu(n)$ 为 $n$ 的互异素因子个数，并定义\n$$C(r)+1=\\max_{\\substack{n\\ge 1\\\\\\nu(n)\\le r}}g(n).$$\n是否存在绝对常数 $c_4>0$，使得对每个正整数 $r$ 都有 $C(r)<c_4r^2$？\n\n等价地，是否存在绝对常数 $A>0$，使得对每个 $r\\ge 1$，都有一个正整数长度 $m\\le Ar^2$ 具备以下性质？对每个满足 $\\nu(n)\\le r$ 的 $n\\ge 1$ 和任意整数起点 $a\\in\\mathbb{Z}$，存在整数 $i$ 使 $0\\le i<m$ 且 $\\gcd(|a+i|,n)=1$。",
+          "title": "最大雅各布斯塔尔函数的二次上界猜想（埃尔德什第 970 题）",
+          "value": "形式化明确了二次上界的一致性。一个绝对常数为每个正的素因子个数上限给出区间长度，该长度适用于任意素因子集合及任意整数起点。这为核验原猜想与现代筛法的证明是否覆盖同一范围提供了精确目标。"
+        }
+      }
+    }
+  }
 }
